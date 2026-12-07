@@ -1,4 +1,5 @@
 nginx-testing/
+nginx-pkg/
 tests/
 reference-code/
 cython-example/
