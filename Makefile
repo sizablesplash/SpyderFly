@@ -7,6 +7,20 @@ CFLAGS = -Wall -Wextra -g -O0 \
          -Isrc/misc \
          -Isrc/misc/auto-config
 
+
+# modified NGINX Makefile
+ALL_INCS = -I src \
+	-I src/core \
+	-I src/lib \
+	-I src/lib/ssl \
+	-I src/mc \
+       -I src/misc \
+       -I src/misc/auto-config \
+	-I objs \
+	-I src/mc
+#
+
+
 # Explicitly list all source modules across your directory tree (fixed missing src/ prefix)
 SRCS = src/core/main.c \
        src/core/load_sites.c \
@@ -23,7 +37,8 @@ SRCS = src/core/main.c \
        src/misc/auto-config/lan_ip.c \
        src/misc/auto-config/manual.c \
        src/misc/auto-config/presets.c \
-       src/misc/auto-config/proxy.c
+       src/misc/auto-config/proxy.c \
+       src/misc/certbot/certbot-inst.c
 
 # Map src/file.c to objs/src/file.o to preserve the src directory structure under objs/
 OBJS = $(patsubst src/%.c, objs/src/%.o, $(SRCS))
@@ -41,7 +56,7 @@ LOG_DIR = /var/log/spyderfly
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(OBJS) -o $(TARGET) -lssl -lcrypto -lpthread
+	$(CC) $(OBJS) -o $(TARGET) -lssl -lcrypto -lpthread -lcurl
 
 # Automatically create nested objs/src/... subdirectories before compiling each object file
 objs/src/%.o: src/%.c

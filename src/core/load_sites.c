@@ -24,7 +24,7 @@ int load_sites(void)
   {
     if (entry->d_name[0] == '.') continue;
 
-    char site_name[128];
+    char site_name[512];
     snprintf(site_name, sizeof(site_name), "%s", entry->d_name);
 
     printf(

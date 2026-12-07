@@ -2,10 +2,10 @@
 
 typedef struct
 {
-  char domain[128];
+  char domain[512];
   char port[10];
-  char root[128];
-  char index[128];
+  char root[512];
+  char index[512];
 
   // SSL Directives
   char fullchain[256];

@@ -1,4 +1,5 @@
-/* Portable Headers    Chapters listed from C Programming A Modern Approach Second Edition by K. N. King*/
+/* Portable Headers    
+ * Chapters listed from C Programming A Modern Approach Second Edition by K. N. King */
 #include <stdio.h>    // standard library. introduced in Chapter 2 p.10
 #include <stdlib.h>   // general utils. introduced chapter 21 p.533
 #include <string.h>   // chapter 13 p.277
