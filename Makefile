@@ -37,8 +37,7 @@ SRCS = src/core/main.c \
        src/misc/auto-config/lan_ip.c \
        src/misc/auto-config/manual.c \
        src/misc/auto-config/presets.c \
-       src/misc/auto-config/proxy.c \
-       src/misc/certbot/certbot-inst.c
+       src/misc/auto-config/proxy.c
 
 # Map src/file.c to objs/src/file.o to preserve the src directory structure under objs/
 OBJS = $(patsubst src/%.c, objs/src/%.o, $(SRCS))

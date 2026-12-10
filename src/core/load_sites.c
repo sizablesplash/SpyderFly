@@ -1,12 +1,4 @@
 #include "../spyderfly.h"
-/*
-typedef struct
-{
-  site_domain[128];
-  site_port[10];
-  site_root[128];
-} siteconfig;
-*/
 
 int load_sites(void)
 {

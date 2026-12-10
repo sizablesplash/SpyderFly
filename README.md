@@ -23,5 +23,11 @@ Spyderfly has a built in auto config for sites. It allows you to create your sit
 
 DaemonCraft is a branch of SpyderFly. A Minecraft server manager I made to branch off from SpyderFly. Its foundation is SpyderFly and working on DaemonCraft helped me fix issues I was having with SpyderFly.
 
+# License
+
+SpyderFly is completely available to redistribute & modify as long as you adhere to the BSD-2-Clause License. For two reasons: I've worked hard on this and I wouldn't want my credit to go unnoticed, and two: elements of SpyderFly contain code Copyrighted by Igor Sysoev and NGINX Inc.
+Current progress with SpyderFly is heading towards elements of it containing code from NGINX. If that happens, I will follow NGINX's BSD-2-Clause.
+
+
 project started: 9/12/26
 project release: TBD

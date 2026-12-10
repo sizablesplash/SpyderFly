@@ -22,7 +22,7 @@
  *
  */
 
-/* POSIX define */
+/* Location define. Designed for Debian. */
 #define conf_file "/etc/nginx/config/spyderfly.conf"
 #define sites_dir "/etc/spyderfly/enabled-sites"
 #define spydrfly_logs "/etc/spyderfly/log"

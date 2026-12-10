@@ -224,22 +224,6 @@ int ste_conf(const char *full_path, const char *site_name)
     return -1;
   }
 
-  char site_port[10];
-  char site_root[128];
-  char site_domain[128];
-
-  char dm_fullchain[256];
-  char dm_privkey[256];
-  char dm_trusted_cert[256];
-  
-  snprintf(site_port, sizeof(site_port), "%s", cfg.port);
-  snprintf(site_root, sizeof(site_root), "%s", cfg.root);
-  snprintf(site_domain, sizeof(site_domain), "%s", cfg.domain);
-
-  snprintf(dm_fullchain, sizeof(dm_fullchain), "%s", cfg.fullchain);
-  snprintf(dm_privkey, sizeof(dm_privkey), "%s", cfg.privkey);
-  snprintf(dm_trusted_cert, sizeof(dm_trusted_cert), "%s", cfg.trusted_cert);
-
   pid_t pid = fork();
 
   if (pid < 0)
@@ -254,7 +238,7 @@ int ste_conf(const char *full_path, const char *site_name)
   {
 //    setsid();
 
-    if (chdir(site_root) != 0)
+    if (chdir(cfg.root) != 0)
     {
       printf("Failed to locate site root directory\n");
       exit(1);
@@ -262,10 +246,10 @@ int ste_conf(const char *full_path, const char *site_name)
 
     printf("SpyderFly site worker active for %s\n", site_name);
 
-    site_bind(site_name, site_port, site_root, site_domain, dm_fullchain, dm_privkey, dm_trusted_cert);
+    site_bind(site_name, cfg.port, cfg.root, cfg.domain, cfg.fullchain, cfg.privkey, cfg.trusted_cert);
 
     exit(0);
-  } 
+  }
 
   else
   {

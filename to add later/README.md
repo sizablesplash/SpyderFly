@@ -1,0 +1,1 @@
+This is a reference I had Claude make where I had it strip down NGINX's config reader
